@@ -291,7 +291,6 @@ i {
   font-weight: normal;
   line-height: 1;
   font-size: 32px;
-  transition: transform 0.3s;
 }
 
 button {
@@ -310,14 +309,11 @@ button {
   transition: background-color 0.3s, color 0.3s;
 }
 
-/* Don't change font-weight or margins on hover: reflowing the text makes the
-   whole button label jump sideways. Colour and an icon nudge give the same
-   feedback without moving anything. */
+/* Hover must not change the font-weight, margins or icon position: anything
+   that alters the label's size makes the whole button shift sideways. Colour
+   alone is enough feedback and keeps everything perfectly still. */
 button:hover {
   color: #eb4d4d;
-}
-button:hover i {
-  transform: translateX(5px);
 }
 
 button:focus {
