@@ -58,6 +58,10 @@ body {
 .wrapper {
   height: 100vh;
   height: 100dvh;
+  box-sizing: border-box;
+  /* Keep a little air above the header and below the footer on shorter
+     laptop screens; the grid rows absorb the difference. */
+  padding-block: clamp(10px, 1.8vh, 24px);
   display: grid;
   grid-template-columns: 1fr minmax(485px, 1.6fr) 1fr;
   grid-template-rows: 0.5fr auto minmax(300px, 600px) 70px 1fr;
@@ -285,16 +289,17 @@ main {
 i {
   color: #eb4d4d;
   display: inline-block;
-  margin-right: 15px;
+  margin-right: clamp(8px, 0.85vw, 12px);
   font-family: "Ionicons";
   font-style: normal;
   font-weight: normal;
   line-height: 1;
-  font-size: 32px;
+  font-size: clamp(24px, 2.2vw, 32px);
 }
 
 button {
-  padding: 10px 0px 0px 10px;
+  /* Symmetric padding keeps the label centred in its grid cell. */
+  padding: 5px 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -302,8 +307,9 @@ button {
   background: none;
   border: none;
   font-family: "Lato", "Raleway", sans-serif;
-  font-size: 20px;
+  font-size: clamp(16px, 1.4vw, 20px);
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   font-weight: 300;
   transition: background-color 0.3s, color 0.3s;
