@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>The Pig Game</title>
+    <link rel="preload" href="fonts/raleway-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/lato-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ionicons-subset.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/main.css">
-    <link href="https://fonts.googleapis.com/css?family=Raleway&display=swap" rel="stylesheet">
-    <link href="http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet" type="text/css">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -26,7 +27,7 @@
         <main>
             <section class="player-area" id="player-area-1"></section>
             <section class="player-area" id="player-area-2"></section>
-            <div id="new-game-button"><button class="new-game-button"><i class="ion-ios-plus-outline"></i>New
+            <div id="new-game-button"><button class="new-game-button"><i class="ion-ios-plus-outline" aria-hidden="true"></i>New
                     game</button></div>
 
             <div class="player-name" id="player-name-1">Player 1</div>
@@ -36,12 +37,13 @@
             <div class="current-scoreboard-title" id="current-scoreboard-title-1">Current Score</div>
             <div class="current-scoreboard" id="current-scoreboard-1">0</div>
             <div class="current-scoreboard" id="current-scoreboard-2">0</div>
-            <img id="dice" src="images/dice-0.png" alt="rolling dice">
+            <img id="dice" src="images/dice-0.png" width="300" height="300" alt="rolling dice"
+                fetchpriority="high" decoding="async">
             <div class="current-scoreboard-title" id="current-scoreboard-title-2">Current Score</div>
-            <button id="btn-roll-1" class="btn-player-1"><i class="ion-ios-loop"></i>Roll dice</button>
-            <button id="btn-hold-1" class="btn-player-1"><i class="ion-ios-download-outline"></i>Hold</button>
-            <button id="btn-roll-2" class="btn-player-2"><i class="ion-ios-loop"></i>Roll dice</button>
-            <button id="btn-hold-2" class="btn-player-2"><i class="ion-ios-download-outline"></i>Hold</button>
+            <button id="btn-roll-1" class="btn-player-1"><i class="ion-ios-loop" aria-hidden="true"></i>Roll dice</button>
+            <button id="btn-hold-1" class="btn-player-1"><i class="ion-ios-download-outline" aria-hidden="true"></i>Hold</button>
+            <button id="btn-roll-2" class="btn-player-2"><i class="ion-ios-loop" aria-hidden="true"></i>Roll dice</button>
+            <button id="btn-hold-2" class="btn-player-2"><i class="ion-ios-download-outline" aria-hidden="true"></i>Hold</button>
             <div class="scoreboard-title" id="scoreboard-title-player-1">Score</div>
             <div class="scoreboard-title" id="scoreboard-title-player-2">Score</div>
             <div class="scoreboard" id="scoreboard-player-1">0</div>
@@ -52,7 +54,7 @@
             <p>made by <a href="https://github.com/Yoda-Soda">Jan Claasen</a></p>
             <div id="overlay">
                 <div></div>
-                <img src="images/winner pig.png" alt="a pig that's winning">
+                <img src="images/winner pig.png" width="300" height="342" alt="a pig that's winning" decoding="async">
                 <h1 id="winner">The winner is wrong PLAYER 1!</h1>
                 <div></div>
             </div>

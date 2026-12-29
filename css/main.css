@@ -1,3 +1,43 @@
+/* Self-hosted fonts: no third-party font/icon requests, and no late swaps from
+   a slow CDN. Raleway is a variable font, so every weight the design uses
+   (100 to 900) is covered by the single file. */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/raleway-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/lato-300-latin.woff2") format("woff2");
+}
+
+/* Ionicons 2.0.1, subset to the three icons the page actually uses. */
+@font-face {
+  font-family: "Ionicons";
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+  src: url("../fonts/ionicons-subset.woff2") format("woff2");
+}
+
+.ion-ios-plus-outline::before {
+  content: "\f48a";
+}
+
+.ion-ios-loop::before {
+  content: "\f45a";
+}
+
+.ion-ios-download-outline::before {
+  content: "\f41f";
+}
+
 * {
   padding: 0;
   border: 0;
@@ -12,10 +52,12 @@ body {
     url(../images/dice.jpg);
   background-size: cover;
   height: 100vh;
+  height: 100dvh;
 }
 
 .wrapper {
   height: 100vh;
+  height: 100dvh;
   display: grid;
   grid-template-columns: 1fr minmax(485px, 1.6fr) 1fr;
   grid-template-rows: 0.5fr auto minmax(300px, 600px) 70px 1fr;
@@ -188,6 +230,8 @@ main {
   grid-column: 4/6;
   grid-row: 3/4;
   width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 25px;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.04);
 }
@@ -242,8 +286,12 @@ i {
   color: #eb4d4d;
   display: inline-block;
   margin-right: 15px;
+  font-family: "Ionicons";
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
   font-size: 32px;
-  transition: margin 0.3s;
+  transition: transform 0.3s;
 }
 
 button {
@@ -254,7 +302,7 @@ button {
   color: #555;
   background: none;
   border: none;
-  font-family: Lato;
+  font-family: "Lato", "Raleway", sans-serif;
   font-size: 20px;
   text-transform: uppercase;
   cursor: pointer;
@@ -262,15 +310,23 @@ button {
   transition: background-color 0.3s, color 0.3s;
 }
 
+/* Don't change font-weight or margins on hover: reflowing the text makes the
+   whole button label jump sideways. Colour and an icon nudge give the same
+   feedback without moving anything. */
 button:hover {
-  font-weight: 600;
+  color: #eb4d4d;
 }
 button:hover i {
-  margin-right: 20px;
+  transform: translateX(5px);
 }
 
 button:focus {
   outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #eb4d4d;
+  outline-offset: 2px;
 }
 
 .btn-player-1 {
